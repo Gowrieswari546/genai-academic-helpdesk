@@ -210,8 +210,8 @@ Through this project, I gained practical knowledge of:
 
 
 
-2. Placement Eligibility Response
-<img width="1366" height="768" alt="Screenshot (599)" src="https://github.com/user-attachments/assets/0e894190-9da6-4e8d-b56c-7bab524b8109" />
+2. Library Timings Response
+<img width="732" height="626" alt="Screenshot (599)" src="https://github.com/user-attachments/assets/ac7afbea-010a-4dc1-8831-2a4962e31031" />
 
 
 
