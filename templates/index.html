@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Academic Helpdesk</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 650px;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(50, 60, 120, 0.15);
+        }
+
+        h1 {
+            color: #29327a;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 15px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .suggestions {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .suggestions button {
+            padding: 9px 15px;
+            border: 1px solid #cfd5ff;
+            background-color: #f0f2ff;
+            color: #3946a3;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .suggestions button:hover {
+            background-color: #3946a3;
+            color: #fff;
+        }
+
+        #chat-box {
+            height: 300px;
+            overflow-y: auto;
+            background-color: #f8f9fd;
+            border: 1px solid #e1e3ed;
+            padding: 15px;
+        }
+
+        .bot-msg {
+            max-width: 80%;
+            width:fit-content;
+            background-color: #e8ebff;
+            color: #30345c;
+            padding: 12px;
+            border-radius: 5px 16px 16px 16px;
+            line-height: 1.5;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+
+        .user-msg {
+            width: fit-content;
+            max-width: 75%;
+            margin-left: auto;
+            background-color: #4d5bd5;
+            color: white;
+            padding: 12px;
+            border-radius: 16px 16px 5px 16px;
+            margin-bottom: 10px;
+            word-wrap: break-word;
+        }
+
+        .time {
+            font-size: 10px;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .typing {
+            max-width: 80%;
+            width: fit-content;
+            background-color: #e8ebff;
+            color: #30345c;
+            padding: 12px;
+            border-radius: 5px 16px 16px 16px;
+            margin-top: 10px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        input {
+            flex: 1;
+            border: 1px solid #d5d8e5;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            padding: 13px;
+        }
+
+        input:focus {
+            border-color: #4d5bd5;
+        }
+
+        .input-area button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background-color: #4d5dd5;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .input-area button:hover {
+            background-color: #3946a3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <h1>🤖 GenAI Academic Helpdesk</h1>
+
+        <p class="subtitle">
+            Your intelligent campus assistant
+        </p>
+
+
+        <!-- Suggested Questions -->
+
+        <div class="suggestions">
+
+            <button onclick="setQuestion('what is the library timing?')">
+                📚 Library
+            </button>
+
+            <button onclick="setQuestion('what is placement eligibility?')">
+                💼 Placement
+            </button>
+
+            <button onclick="setQuestion('what are the hostel rules?')">
+                🏠 Hostel
+            </button>
+
+            <button onclick="setQuestion('what are the exam schedules?')">
+                📝 Exams
+            </button>
+
+        </div>
+
+
+        <!-- Chat Box -->
+
+        <div id="chat-box">
+
+            <div class="bot-msg">
+
+                Hello! I am your GenAI Academic Assistant.
+
+                <br>
+
+                Ask Anything about:
+                Syllabus, Placement, Hostel, Exams, Library and more.
+
+            </div>
+
+        </div>
+
+
+        <!-- Input Area -->
+
+        <div class="input-area">
+
+            <input
+                id="question"
+                type="text"
+                placeholder="Ask your question."
+            >
+
+            <button onclick="ask()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // --------------------------------
+        // Suggested Question
+        // --------------------------------
+
+        function setQuestion(text) {
+
+            let input = document.getElementById("question");
+
+            input.value = text;
+
+            input.focus();
+        }
+
+
+        // --------------------------------
+        // Ask Function
+        // --------------------------------
+
+        async function ask() {
+
+            let input = document.getElementById("question");
+
+            let q = input.value;
+
+
+            // Empty question check
+
+            if (q.trim() === "") {
+                return;
+            }
+
+
+            let box = document.getElementById("chat-box");
+
+
+            // Show user question
+
+            box.innerHTML += `
+
+                <div class="user-msg">
+
+                    ${q}
+
+                    <div class="time">
+
+                        ${new Date().toLocaleTimeString()}
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            // ⭐ Clear input immediately after sending
+
+            input.value = "";
+
+
+            // Show typing message
+
+            box.innerHTML += `
+
+                <div class="typing" id="loading">
+
+                    AI is typing...
+
+                </div>
+
+            `;
+
+
+            // Scroll chat to bottom
+
+            box.scrollTop = box.scrollHeight;
+
+
+            // Send question to backend
+
+            let res = await fetch("/ask", {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    question: q
+
+                })
+
+            });
+
+
+            // Get response
+
+            let data = await res.json();
+
+
+            // Remove typing message
+
+            let loading = document.getElementById("loading");
+
+            if (loading) {
+                loading.remove();
+            }
+
+
+            // Show AI answer
+
+            box.innerHTML += `
+
+                <div class="bot-msg">
+
+                    <p>
+
+                        ${data.answer}
+
+                    </p>
+
+                    <div class="time">
+
+                        ${new Date().toLocaleTimeString()}
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            // Scroll chat to bottom
+
+            box.scrollTop = box.scrollHeight;
+
+        }
+
+
+        // --------------------------------
+        // ENTER KEY
+        // --------------------------------
+
+        document.getElementById("question").addEventListener(
+            "keydown",
+            function (event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    ask();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
