@@ -206,18 +206,19 @@ Through this project, I gained practical knowledge of:
 
 1. Academic Helpdesk Homepage
 
-<img width="705" height="622" alt="Screenshot (598)" src="https://github.com/user-attachments/assets/368a77f3-9cf8-4475-be1d-5ba52db6b10f" />
+<img width="705" height="622" alt="Screenshot (598)" src="https://github.com/user-attachments/assets/74d04daa-6e98-419d-aa2b-034c2245b18c" />
+
 
 
 2. Placement Eligibility Response
-<img width="689" height="606" alt="Screenshot (600)" src="https://github.com/user-attachments/assets/0d12aa6a-b51a-4182-a3af-226be7a7cbae" />
+<img width="1366" height="768" alt="Screenshot (599)" src="https://github.com/user-attachments/assets/0e894190-9da6-4e8d-b56c-7bab524b8109" />
 
 
 
 
 3. AI Response Generation
+<img width="689" height="606" alt="Screenshot (600)" src="https://github.com/user-attachments/assets/c09d3098-f306-4903-93bd-12a22bbd84ca" />
 
-<img width="674" height="593" alt="Screenshot (601)" src="https://github.com/user-attachments/assets/4b314828-ab3a-4215-b1aa-9fc8297bc871" />
 
 
 ## 👩‍💻 Author
